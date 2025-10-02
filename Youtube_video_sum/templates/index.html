@@ -1,0 +1,135 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Summarizer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Video Summarizer</h1>
+        <p>Get concise summaries of YouTube videos using AI</p>
+        
+        <div class="input-section">
+            <input type="text" id="video-url" placeholder="Enter YouTube video URL...">
+            <button id="summarize-btn">Summarize</button>
+        </div>
+        
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing video...</p>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <h2>Summary</h2>
+            <div class="summary" id="summary"></div>
+            
+            <div class="toggle-section">
+                <button id="toggle-transcript">Show Full Transcript</button>
+            </div>
+            
+            <div class="transcript" id="transcript" style="display: none;"></div>
+        </div>
+        
+        <div class="error" id="error" style="display: none;"></div>
+    </div>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Video Summarizer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Video Summarizer</h1>
+        <p>Get concise summaries of YouTube videos using AI</p>
+        
+        <div class="input-section">
+            <input type="text" id="video-url" placeholder="Enter YouTube video URL...">
+            <button id="summarize-btn">Summarize</button>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="length-select">Summary Length:</label>
+                <select id="length-select">
+                    <option value="short">Short</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="long">Long</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="language-select">Language:</label>
+                <select id="language-select">
+                    <option value="en">English</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="hi">Hindi</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing video...</p>
+        </div>
+        
+        <div class="results" id="results" style="display: none;">
+            <h2>Summary</h2>
+            <div class="summary" id="summary"></div>
+            
+            <div class="chapters" id="chapters"></div>
+            
+            <div class="toggle-section">
+                <button id="toggle-transcript">Show Full Transcript</button>
+            </div>
+            
+            <div class="transcript" id="transcript" style="display: none;"></div>
+        </div>
+        
+        <div class="history-container" id="history-container">
+    {% for item in history %}
+    <div class="history-item">
+        <a href="{{ item.url }}" target="_blank" class="history-url">{{ item.url[:50] }}{% if item.url|length > 50 %}...{% endif %}</a>
+        <div class="history-meta">
+            <span class="history-date">{{ item.date }}</span>
+            <span class="history-language">{{ item.language|upper }}</span>
+            <span class="history-length">{{ item.length|capitalize }}</span>
+        </div>
+        <button class="load-history" data-url="{{ item.url }}">Load</button>
+    </div>
+    {% endfor %}
+</div>
+        <div class="error" id="error" style="display: none;"></div>
+        
+        <div class="history-section">
+            <h2>History</h2>
+            <div class="history-container" id="history-container">
+                {% for item in history %}
+                <div class="history-item">
+                    <a href="{{ item.url }}" target="_blank" class="history-url">{{ item.url|truncate(50) }}</a>
+                    <div class="history-meta">
+                        <span class="history-date">{{ item.date|datetimeformat }}</span>
+                        <span class="history-language">{{ item.language|upper }}</span>
+                        <span class="history-length">{{ item.length|capitalize }}</span>
+                    </div>
+                    <button class="load-history" data-url="{{ item.url }}">Load</button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
